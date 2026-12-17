@@ -1,0 +1,121 @@
+import { HospitalFacility, TelemetrySample } from "./types";
+
+/**
+ * Sample hospital network along a rural-to-urban highway stretch (NH-544 / Kongu corridor)
+ * illustrating the classic trap: a closer rural PHC/clinic has shorter travel time,
+ * while a slightly farther Level-1 Trauma Center has CT + Neuro/ICU readiness.
+ */
+export const CORRIDOR_HOSPITALS: HospitalFacility[] = [
+  {
+    id: "HOSP-PHC-01",
+    name: "Rural Primary Health & Stabilization Unit (Perundurai Rural)",
+    corridorSegment: "NH-544 Rural Stretch KM 84",
+    lat: 11.2761,
+    lng: 77.5833,
+    traumaLevel: 3,
+    hasCtScanner: false,
+    hasNeuroOrOrthoSurgeon: false,
+    availableIcuBeds: 0,
+    availableTraumaBeds: 2,
+    baseRoadDistanceKm: 4.2,
+    baseTravelMinutes: 7,
+    dataSyncAgeMinutes: 11,
+  },
+  {
+    id: "HOSP-DIST-02",
+    name: "Taluk General & Surgical Hospital",
+    corridorSegment: "NH-544 Corridor KM 92",
+    lat: 11.2294,
+    lng: 77.4951,
+    traumaLevel: 2,
+    hasCtScanner: true,
+    hasNeuroOrOrthoSurgeon: false,
+    availableIcuBeds: 2,
+    availableTraumaBeds: 4,
+    baseRoadDistanceKm: 11.8,
+    baseTravelMinutes: 16,
+    dataSyncAgeMinutes: 8,
+  },
+  {
+    id: "HOSP-T1-03",
+    name: "Regional Level-1 Trauma & Neuro Care Center",
+    corridorSegment: "NH-544 / Urban Hub",
+    lat: 11.1271,
+    lng: 77.3419,
+    traumaLevel: 1,
+    hasCtScanner: true,
+    hasNeuroOrOrthoSurgeon: true,
+    availableIcuBeds: 5,
+    availableTraumaBeds: 6,
+    baseRoadDistanceKm: 16.4,
+    baseTravelMinutes: 21,
+    dataSyncAgeMinutes: 4,
+  },
+  {
+    id: "HOSP-T1-04",
+    name: "Metro Specialty Trauma Institute",
+    corridorSegment: "NH-544 Metro Link",
+    lat: 11.0168,
+    lng: 76.9558,
+    traumaLevel: 1,
+    hasCtScanner: true,
+    hasNeuroOrOrthoSurgeon: true,
+    availableIcuBeds: 1,
+    availableTraumaBeds: 2,
+    baseRoadDistanceKm: 34.0,
+    baseTravelMinutes: 42,
+    dataSyncAgeMinutes: 27,
+  },
+];
+
+export const DEMO_SCENARIOS: Record<
+  "SPEED_BREAKER" | "PHONE_DROP" | "SEVERE_CRASH_OFFLINE",
+  { label: string; sample: TelemetrySample }
+> = {
+  SPEED_BREAKER: {
+    label: "1. Unmarked Rural Speed Breaker (False Positive)",
+    sample: {
+      timestamp: "2026-12-17T22:14:00.000Z",
+      lat: 11.268,
+      lng: 77.562,
+      speedKmhBefore: 58,
+      speedKmhAfter: 49,
+      peakAccelG: 4.9,
+      verticalAxisG: 4.5,
+      acousticPeakDb: 86,
+      postImpactStillnessSec: 1,
+      batteryPct: 78,
+    },
+  },
+  PHONE_DROP: {
+    label: "2. Phone Dropped Inside Stationary Cabin (False Positive)",
+    sample: {
+      timestamp: "2026-12-17T22:19:00.000Z",
+      lat: 11.241,
+      lng: 77.518,
+      speedKmhBefore: 3,
+      speedKmhAfter: 0,
+      peakAccelG: 5.2,
+      verticalAxisG: 4.8,
+      acousticPeakDb: 79,
+      postImpactStillnessSec: 20,
+      batteryPct: 74,
+    },
+  },
+  SEVERE_CRASH_OFFLINE: {
+    label: "3. Severe Highway Crash + Zero 4G (SMS Fallback)",
+    sample: {
+      timestamp: "2026-12-17T22:32:00.000Z",
+      lat: 11.255,
+      lng: 77.541,
+      speedKmhBefore: 76,
+      speedKmhAfter: 11,
+      peakAccelG: 7.8,
+      verticalAxisG: 3.9,
+      acousticPeakDb: 111,
+      postImpactStillnessSec: 24,
+      heartRateBpm: 126,
+      batteryPct: 39,
+    },
+  },
+};
