@@ -14,7 +14,7 @@ PULSE-108 is a software triage and dispatch prototype designed for highway rider
 
 ## Setup and run
 ```bash
-git clone [https://github.com/reachforsatya-byte/pulse-108.git](https://github.com/reachforsatya-byte/pulse-108.git)
+git clone https://github.com/reachforsatya-byte/pulse-108.git
 cd pulse-108
 npm install
 npm run dev
